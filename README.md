@@ -1,8 +1,16 @@
 # PySide6 品味工坊
 
-把一套现代 Fluent 风格的审美固化成可复用的 PySide6 GUI 规范。一次写死规则，之后 AI 生成界面时自动带上，不用每次人工纠正。
+把审美固化成可复用的 PySide6 GUI 规范。一次写死规则，之后 AI 生成界面时自动带上，不用每次人工纠正。
 
-> 2026-12-07 起基准为 Fluent 现代风（`qfluentwidgets` 控件 + token 语义色）。原先的 CANoe 工业风基准已作废，三条硬规则（折叠 / 日志四按钮 / 状态红绿灰）保留。
+**两套风格并存，装一次就有两个选择：**
+
+| | 方案A 工业风 | 方案B Fluent 现代风（默认） |
+|---|---|---|
+| 观感 | 白底直角卡片、密度优先，CANoe 式工程软件质感 | 圆角、图标、动效，现代桌面应用质感 |
+| 依赖 | 纯 PySide6，**零第三方依赖** | `pip install PySide6-Fluent-Widgets`（GPLv3） |
+| 生成 | `render_qss.py --style industrial` | `render_qss.py --style fluent` |
+
+**没装 Fluent 包时自动降级方案A**：技能会先探测 `import qfluentwidgets`，导入失败就按工业风做，并提示你装包后可切 Fluent。人工选择也一样：闸门 A 里直接说「用方案A」或「用方案B」。三条硬规则（折叠 / 日志四按钮 / 状态红绿灰）两套方案同等生效。
 
 ## 先搞清楚装什么
 
@@ -80,7 +88,7 @@ Copy-Item -Recurse "$env:TEMP\pyside6-taste\skills\pyside6-taste" $dst
 
 - **git**：一键安装和脚本安装都要用它下载仓库。没有 git 就走上面的手动 zip 安装。
 - **Python + PySide6**：只有真要生成 QSS 和截图验收时才需要。Windows 上项目实际用的 Python 不一定在 PATH 里——技能会让你用能 `import PySide6` 的那个解释器跑脚本。只让 AI 评审代码、不跑脚本的话，不用装。
-- **PySide6-Fluent-Widgets**：目标工程若按现行基准生成界面，需 `pip install PySide6-Fluent-Widgets`（GPLv3，内部用免费；商用请换 MIT 的 `FluentQt`）。注意不要和 PyQt 版混装，包名都是 `qfluentwidgets`。
+- **PySide6-Fluent-Widgets（可选）**：只有选方案B Fluent 风才需要，`pip install PySide6-Fluent-Widgets`（GPLv3，内部用免费；商用请换 MIT 的 `FluentQt`）。注意不要和 PyQt 版混装，包名都是 `qfluentwidgets`。不装也能用——自动走方案A 工业风，零依赖。
 
 ## 里面有什么
 
@@ -91,8 +99,9 @@ skills/pyside6-taste/
     RULES.md                三条硬规则（区块可折叠 / 日志四按钮 / 状态红绿灰）
     TASTE.md                设计判断：触发/决定/理由/证据/代价
     DESIGN.md               控件规格、布局规则、看图清单、禁用清单
-    screenshots/            三张 CANoe 历史参考图（仅供溯源，现行基准为 Fluent）
-  tokens/theme.json         唯一色值/字号/间距来源（50 token / 48 QSS 规则）
+    screenshots/            三张 CANoe 历史参考图（方案A 工业风基准来源）
+  tokens/fluent.json       方案B Fluent 现代风 token（默认；50 token / 48 QSS 规则）
+  tokens/industrial.json   方案A 工业风 token（零依赖；48 QSS 规则）
   scripts/
     render_qss.py           token → QSS
     audit.py                硬编码色值、对比度、行高、渐变越界检查

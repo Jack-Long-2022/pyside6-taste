@@ -1,0 +1,447 @@
+{
+  "meta": {
+    "name": "fluent-modern",
+    "style": "fluent",
+    "description": "方案B（Fluent 现代风，默认）：QFluentWidgets 控件负责形态（圆角/图标/动效/Acrylic），token + QSS 负责语义色。2026-12-07 用户明确从 CANoe 工业基准转向现代风。目标机器需 pip install PySide6-Fluent-Widgets；没装则降级到 industrial.json。",
+    "ui_library": {
+      "package": "PySide6-Fluent-Widgets",
+      "import": "qfluentwidgets",
+      "license": "GPLv3 (个人/内部免费，分发需商业授权)",
+      "alternative_mit": "FluentQt",
+      "theme_api": "setTheme(Theme.LIGHT) — 必须在 app.setStyleSheet 之前调用",
+      "verified": "PySide6 6.12.1 实测渲染正常，官方对 6.10+ 的警告未触发"
+    },
+    "audit_constraints": {
+      "radius_md_max": 12,
+      "gradient_only_dock_title": true
+    },
+    "source_screenshots": [
+      "references/screenshots/01-trace.jpeg",
+      "references/screenshots/02-measurement-setup.png",
+      "references/screenshots/03-hardware-dialog.png"
+    ],
+    "extracted_at": "2026-12-07",
+    "confirmed_at": "2026-12-07",
+    "confirmed_decisions": [
+      "2026-12-07 user chose '转 Fluent 现代风': CANoe square/flat/no-gradient clauses are superseded",
+      "widgets: use qfluentwidgets classes (PushButton/PrimaryPushButton/TableWidget/LineEdit/Pivot etc.) instead of native Qt Widgets",
+      "terminal/log output stays white (never pure black); QPlainTextEdit kept native so role=terminal QSS still applies",
+      "three hard rules unchanged: collapsible sections / four log buttons / red-green-grey status",
+      "GPLv3 accepted for internal use; switch to FluentQt (MIT) if distribution licensing matters"
+    ]
+  },
+  "color": {
+    "app.bg": "#F3F3F3",
+    "surface": "#FFFFFF",
+    "panel.bg": "#F5F5F5",
+    "titlebar.from": "#DCE6F1",
+    "titlebar.to": "#B8CCE4",
+    "text.primary": "#1F1F1F",
+    "text.secondary": "#5A5A5A",
+    "text.muted": "#707070",
+    "text.disabled": "#B0B0B0",
+    "border": "#E0E0E0",
+    "border.strong": "#C8C8C8",
+    "grid": "#EFEFEF",
+    "hover.bg": "#E8F0FA",
+    "pressed.bg": "#D6E6F7",
+    "disabled.bg": "#EDEDED",
+    "accent.selection": "#0067C0",
+    "accent.default": "#0067C0",
+    "accent.link": "#0067C0",
+    "status.file": "#C42B1C",
+    "status.success": "#0E7C3A",
+    "status.warn": "#C28500",
+    "status.danger": "#C42B1C",
+    "accent.metric": "#0067C0",
+    "panel.header": "#EEF4FB"
+  },
+  "typography": {
+    "family": "\"Segoe UI\", \"Microsoft YaHei UI\", sans-serif",
+    "family.mono": "'Consolas', 'Courier New', monospace",
+    "size.ui": 12,
+    "size.xs": 10,
+    "size.sm": 11,
+    "size.md": 12,
+    "size.lg": 14,
+    "weight.regular": 400,
+    "weight.bold": 600
+  },
+  "space": {
+    "xs": 2,
+    "sm": 4,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "xxl": 24
+  },
+  "geometry": {
+    "radius.none": 0,
+    "radius.sm": 4,
+    "radius.md": 8,
+    "border.width": 1,
+    "row.height": 28,
+    "button.height.toolbar": 32,
+    "button.height.dialog": 36,
+    "input.height": 32,
+    "icon.sm": 16,
+    "icon.md": 20,
+    "icon.lg": 24
+  },
+  "components": [
+    {
+      "selector": "QWidget#app",
+      "props": {
+        "background-color": "{color.app.bg}",
+        "color": "{color.text.primary}",
+        "font-family": "{typography.family}",
+        "font-size": "{typography.size.ui}px"
+      }
+    },
+    {
+      "selector": "QFrame[role=\"divider\"]",
+      "props": {
+        "border-top": "{geometry.border.width}px solid {color.grid}"
+      }
+    },
+    {
+      "selector": "QPushButton",
+      "props": {
+        "background-color": "{color.panel.bg}",
+        "color": "{color.text.primary}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "border-radius": "{geometry.radius.sm}px",
+        "min-height": "{geometry.button.height.toolbar}px",
+        "padding": "0 {space.md}px"
+      }
+    },
+    {
+      "selector": "QPushButton:hover",
+      "props": { "background-color": "{color.hover.bg}" }
+    },
+    {
+      "selector": "QPushButton:pressed",
+      "props": { "background-color": "{color.pressed.bg}" }
+    },
+    {
+      "selector": "QPushButton:disabled",
+      "props": {
+        "background-color": "{color.disabled.bg}",
+        "color": "{color.text.disabled}"
+      }
+    },
+    {
+      "selector": "QPushButton[role=\"primary\"]",
+      "props": {
+        "background-color": "{color.accent.default}",
+        "color": "{color.surface}",
+        "border-color": "{color.accent.default}",
+        "min-height": "{geometry.button.height.dialog}px"
+      }
+    },
+    {
+      "selector": "QToolButton",
+      "props": {
+        "background-color": "transparent",
+        "border": "none",
+        "padding": "{space.sm}px",
+        "min-width": "{geometry.icon.lg}px",
+        "min-height": "{geometry.icon.lg}px"
+      }
+    },
+    {
+      "selector": "QToolButton:hover",
+      "props": {
+        "background-color": "{color.hover.bg}",
+        "border": "{geometry.border.width}px solid {color.border}"
+      }
+    },
+    {
+      "selector": "QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox",
+      "props": {
+        "background-color": "{color.surface}",
+        "color": "{color.text.primary}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "border-radius": "{geometry.radius.none}px",
+        "min-height": "{geometry.input.height}px",
+        "padding": "0 {space.sm}px",
+        "selection-background-color": "{color.accent.selection}"
+      }
+    },
+    {
+      "selector": "QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled",
+      "props": {
+        "background-color": "{color.disabled.bg}",
+        "color": "{color.text.disabled}"
+      }
+    },
+    {
+      "selector": "QTreeWidget, QTreeView, QListView",
+      "props": {
+        "background-color": "{color.surface}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "show-drop-indicator": "true"
+      }
+    },
+    {
+      "selector": "QTreeWidget::item, QTreeView::item, QListView::item",
+      "props": {
+        "min-height": "{geometry.row.height}px",
+        "padding": "0 {space.sm}px"
+      }
+    },
+    {
+      "selector": "QTreeWidget::item:selected, QTreeView::item:selected, QListView::item:selected",
+      "props": {
+        "background-color": "{color.accent.selection}",
+        "color": "{color.surface}"
+      }
+    },
+    {
+      "selector": "QTableView, QTableWidget",
+      "props": {
+        "background-color": "{color.surface}",
+        "gridline-color": "{color.grid}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "alternate-background-color": "{color.surface}"
+      }
+    },
+    {
+      "selector": "QHeaderView::section",
+      "props": {
+        "background-color": "{color.panel.bg}",
+        "color": "{color.text.primary}",
+        "border-left": "none",
+        "border-right": "{geometry.border.width}px solid {color.grid}",
+        "border-bottom": "{geometry.border.width}px solid {color.border}",
+        "min-height": "{geometry.row.height}px",
+        "padding": "0 {space.sm}px"
+      }
+    },
+    {
+      "selector": "QTableView::item, QTableWidget::item",
+      "props": {
+        "min-height": "{geometry.row.height}px",
+        "padding": "0 {space.sm}px",
+        "border-bottom": "{geometry.border.width}px solid {color.grid}"
+      }
+    },
+    {
+      "selector": "QTableView::item:selected, QTableWidget::item:selected",
+      "props": {
+        "background-color": "{color.accent.selection}",
+        "color": "{color.surface}"
+      }
+    },
+    {
+      "selector": "QGroupBox",
+      "props": {
+        "border": "{geometry.border.width}px solid {color.border}",
+        "border-radius": "{geometry.radius.none}px",
+        "margin-top": "{space.xl}px",
+        "padding": "{space.md}px {space.md}px {space.sm}px {space.md}px"
+      }
+    },
+    {
+      "selector": "QGroupBox::title",
+      "props": {
+        "subcontrol-origin": "margin",
+        "subcontrol-position": "top left",
+        "left": "{space.md}px",
+        "top": "{space.xs}px",
+        "color": "{color.text.secondary}"
+      }
+    },
+    {
+      "selector": "QCheckBox::indicator, QRadioButton::indicator",
+      "props": {
+        "width": "13px",
+        "height": "13px",
+        "background-color": "{color.surface}",
+        "border": "{geometry.border.width}px solid {color.border.strong}"
+      }
+    },
+    {
+      "selector": "QCheckBox::indicator:checked, QRadioButton::indicator:checked",
+      "props": {
+        "background-color": "{color.accent.default}",
+        "border-color": "{color.accent.default}"
+      }
+    },
+    {
+      "selector": "QCheckBox:disabled, QRadioButton:disabled",
+      "props": { "color": "{color.text.disabled}" }
+    },
+    {
+      "selector": "QTabWidget::pane",
+      "props": {
+        "border": "{geometry.border.width}px solid {color.border}",
+        "background-color": "{color.surface}"
+      }
+    },
+    {
+      "selector": "QTabBar::tab",
+      "props": {
+        "background-color": "{color.panel.bg}",
+        "color": "{color.text.primary}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "border-bottom": "none",
+        "padding": "{space.sm}px {space.lg}px",
+        "min-height": "{geometry.row.height}px"
+      }
+    },
+    {
+      "selector": "QTabBar::tab:selected",
+      "props": {
+        "background-color": "{color.surface}",
+        "border-bottom": "2px solid {color.accent.default}"
+      }
+    },
+    {
+      "selector": "QDockWidget::title",
+      "props": {
+        "background": "qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {color.titlebar.from}, stop:1 {color.titlebar.to})",
+        "color": "{color.text.primary}",
+        "font-weight": "{typography.weight.bold}",
+        "padding": "{space.sm}px {space.md}px"
+      }
+    },
+    {
+      "selector": "QMenu",
+      "props": {
+        "background-color": "{color.surface}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "padding": "{space.xs}px 0px"
+      }
+    },
+    {
+      "selector": "QMenu::item",
+      "props": {
+        "min-height": "{geometry.row.height}px",
+        "padding": "0px {space.xl}px",
+        "color": "{color.text.primary}"
+      }
+    },
+    {
+      "selector": "QMenu::item:selected",
+      "props": {
+        "background-color": "{color.accent.selection}",
+        "color": "{color.surface}"
+      }
+    },
+    {
+      "selector": "QMenu::separator",
+      "props": {
+        "height": "{geometry.border.width}px",
+        "background-color": "{color.grid}"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"secondary\"]",
+      "props": { "color": "{color.text.secondary}" }
+    },
+    {
+      "selector": "QLabel[role=\"hint\"]",
+      "props": {
+        "color": "{color.text.muted}",
+        "font-size": "{typography.size.xs}px"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"link\"]",
+      "props": {
+        "color": "{color.accent.link}",
+        "text-decoration": "underline"
+      }
+    },
+    {
+      "selector": "QPushButton[role=\"file\"]",
+      "props": {
+        "background-color": "{color.status.file}",
+        "color": "{color.surface}",
+        "border-color": "{color.status.file}"
+      }
+    },
+    {
+      "selector": "QFrame[role=\"tile\"], QFrame[role=\"card\"]",
+      "props": {
+        "background-color": "{color.surface}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "border-radius": "{geometry.radius.sm}px",
+        "padding": "{space.md}px {space.lg}px"
+      }
+    },
+    {
+      "selector": "QFrame[role=\"tile\"]",
+      "props": { "border-left": "2px solid {color.accent.metric}" }
+    },
+    {
+      "selector": "QLabel[role=\"number-success\"], QLabel[role=\"big-success\"]",
+      "props": { "color": "{color.status.success}" }
+    },
+    {
+      "selector": "QLabel[role=\"number-warn\"], QLabel[role=\"big-warn\"]",
+      "props": { "color": "{color.status.warn}" }
+    },
+    {
+      "selector": "QLabel[role=\"ok\"], QLabel[role=\"bad\"]",
+      "props": { "font-weight": "{typography.weight.bold}" }
+    },
+    {
+      "selector": "QLabel[role=\"ok\"]",
+      "props": { "color": "{color.status.success}" }
+    },
+    {
+      "selector": "QLabel[role=\"bad\"]",
+      "props": { "color": "{color.status.danger}" }
+    },
+    {
+      "selector": "QLabel[role=\"idle\"]",
+      "props": { "color": "{color.text.muted}" }
+    },
+    {
+      "selector": "QLabel[role=\"number\"]",
+      "props": {
+        "color": "{color.accent.metric}",
+        "font-size": "20px",
+        "font-weight": "{typography.weight.bold}"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"big\"]",
+      "props": { "color": "{color.accent.metric}", "font-size": "26px" }
+    },
+    {
+      "selector": "QFrame[role=\"card-answered\"]",
+      "props": {
+        "background-color": "{color.disabled.bg}",
+        "border": "{geometry.border.width}px solid {color.border}"
+      }
+    },
+    {
+      "selector": "QPlainTextEdit[role=\"terminal\"], QPlainTextEdit[role=\"mono\"], QLineEdit[role=\"mono\"]",
+      "props": {
+        "background-color": "{color.surface}",
+        "color": "{color.text.primary}",
+        "font-family": "{typography.family.mono}",
+        "font-size": "{typography.size.ui}px",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "selection-background-color": "{color.accent.selection}"
+      }
+    },
+    {
+      "selector": "QPushButton[role=\"section\"]",
+      "props": {
+        "background-color": "{color.panel.header}",
+        "color": "{color.text.primary}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "border-left": "3px solid {color.accent.default}",
+        "border-radius": "{geometry.radius.none}px",
+        "text-align": "left",
+        "font-weight": "{typography.weight.bold}",
+        "min-height": "{geometry.button.height.toolbar}px",
+        "padding": "0 {space.md}px"
+      }
+    }
+  ]
+}

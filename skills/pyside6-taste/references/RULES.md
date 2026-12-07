@@ -2,7 +2,7 @@
 
 来源：用户 2026-12-07 明确要求。这三条适用于所有 PySide6 界面，不是某个页面的特例。
 
-**2026-12-07 方向变更**：界面基准已从 CANoe 工业风整体转向 Fluent 现代风（用户三选一确认）。形态用 `qfluentwidgets` 控件，语义色用 `theme.qss`。下面三条硬规则不变，但实现方式要适配 Fluent——状态徽章保持原生 `QLabel` 挂 role（Fluent 的 `BodyLabel` 会覆盖 QSS 语义色）。
+**2026-12-08 双方案并存**：界面基准有两套——方案A 工业风（`tokens/industrial.json`，纯原生控件，零依赖）、方案B Fluent 现代风（`tokens/fluent.json`，默认；需 `qfluentwidgets`，没装自动降级方案A）。用户确认方案后，下面的三条硬规则**在两套方案里同等生效**，实现差异只有一点：方案B 下状态徽章保持原生 `QLabel` 挂 role（Fluent 的 `BodyLabel` 会覆盖 QSS 语义色）；方案A 下全部控件都是原生的，role 直接生效。
 
 ## 1. 区块必须可折叠
 
@@ -31,4 +31,4 @@
 
 ## 回写约定
 
-用户以后每加一条规则，直接追加到本文件对应编号下；若涉及数值或新 role，同步改 `tokens/theme.json`、`references/DESIGN.md`，并在项目 `docs/gui-taste/state.md` 记一笔。
+用户以后每加一条规则，直接追加到本文件对应编号下；若涉及数值或新 role，同步改当前方案的 `tokens/<style>.json`（fluent / industrial）、`references/DESIGN.md`，并在项目 `docs/gui-taste/state.md` 记一笔。

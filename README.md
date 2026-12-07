@@ -27,11 +27,25 @@ Copy-Item -Recurse "$tmp\skills\pyside6-taste" $dst
 Remove-Item -Recurse -Force $tmp
 ```
 
-或者跑仓库里的脚本：`.\install.ps1`（默认装到 Codex；`-Target claude` 装 Claude Code，`-Target both` 两个都装）。
+或者跑仓库里的脚本。PowerShell 默认拦本地脚本，用这条绕过：
 
-重启 Codex，输入 `/skills`，看到 `pyside6-taste` 就成了。
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+默认装到 Codex；`-Target claude` 装 Claude Code，`-Target both` 两个都装。
+
+重启 Codex，输入 `/skills`（或输入 `$` 看技能列表），看到 `pyside6-taste` 就成了。
+
+## 装完怎么用
+
+不用记命令。直接对 Codex 说「帮我做个 PySide6 的配置界面」「按我的 GUI 规则评审这个窗口」——描述匹配时技能会自动加载。想手动指定，输入 `$pyside6-taste`（Codex）或 `/pyside6-taste`（Claude Code）。
+
+加载后它会：先让你确认一份简短风格 brief，确认了才写 UI 代码 → 从 token 生成 QSS → 跑审计 → 离屏截图逐项验收。**你每纠正一次，它就把那一条回写进规则文件，下次不用重讲**——这是这套东西的核心，别跳过回写。
 
 ## Claude Code 安装
+
+macOS / Linux / WSL：
 
 ```bash
 git clone --depth 1 https://github.com/Jack-Long-2022/pyside6-taste.git /tmp/pyside6-taste
@@ -39,7 +53,16 @@ mkdir -p ~/.claude/skills
 cp -R /tmp/pyside6-taste/skills/pyside6-taste ~/.claude/skills/
 ```
 
-Windows 对应目录是 `%USERPROFILE%\.claude\skills\`。重启后输入 `/skills` 验证。
+Windows（PowerShell）：
+
+```powershell
+git clone --depth 1 https://github.com/Jack-Long-2022/pyside6-taste.git "$env:TEMP\pyside6-taste"
+$dst = "$env:USERPROFILE\.claude\skills\pyside6-taste"
+New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
+Copy-Item -Recurse "$env:TEMP\pyside6-taste\skills\pyside6-taste" $dst
+```
+
+重启后输入 `/skills` 验证。
 
 ## 项目级安装（跟着仓库走，团队共享）
 
@@ -47,11 +70,14 @@ Windows 对应目录是 `%USERPROFILE%\.claude\skills\`。重启后输入 `/skil
 
 ## 手动安装（没有 git 时）
 
-下载仓库 zip，解压后把 `skills/pyside6-taste/` 整个文件夹复制到上面表格对应的目录。**注意 `SKILL.md` 必须直接位于 `pyside6-taste/` 下**，不要多套一层目录。
+下载 zip：`https://github.com/Jack-Long-2022/pyside6-taste/archive/refs/heads/main.zip`
+
+解压后把 `skills/pyside6-taste/` 整个文件夹复制到上面表格对应的目录。**注意 `SKILL.md` 必须直接位于 `pyside6-taste/` 下**，不要多套一层目录——多一层技能不会被识别。
 
 ## 前置条件
 
-技能脚本需要 Python + PySide6。Windows 上项目实际用的 Python 不一定在 PATH 里——技能会让你用能 `import PySide6` 的那个解释器跑脚本。
+- **git**：一键安装和脚本安装都要用它下载仓库。没有 git 就走上面的手动 zip 安装。
+- **Python + PySide6**：只有真要生成 QSS 和截图验收时才需要。Windows 上项目实际用的 Python 不一定在 PATH 里——技能会让你用能 `import PySide6` 的那个解释器跑脚本。只让 AI 评审代码、不跑脚本的话，不用装。
 
 ## 里面有什么
 

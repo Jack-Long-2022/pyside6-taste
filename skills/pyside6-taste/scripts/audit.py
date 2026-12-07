@@ -78,8 +78,9 @@ def check_tokens(data: dict) -> None:
     for key, minimum in (("row.height", 18), ("button.height.toolbar", 24), ("button.height.dialog", 24)):
         if geometry[key] < minimum:
             fail("DENSITY", f"{key}={geometry[key]} below {minimum}px")
-    if geometry["radius.md"] > 4:
-        fail("RADIUS", "radius.md > 4 breaks the flat industrial look")
+    # 2026-12-07 转向 Fluent 现代风：圆角允许（4~12px），超过 12px 视为过度圆润。
+    if geometry["radius.md"] > 12:
+        fail("RADIUS", "radius.md > 12 is overly rounded for a desktop tool")
 
     for component in data.get("components", []):
         raw = " ".join(str(v) for v in component["props"].values())

@@ -14,7 +14,12 @@ import sys
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_TOKENS = SKILL_DIR / "tokens" / "theme.json"
+STYLES = ("fluent", "industrial")
+DEFAULT_STYLE = "fluent"
+
+
+def style_tokens(style: str) -> Path:
+    return SKILL_DIR / "tokens" / f"{style}.json"
 HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b")
 RGB_RE = re.compile(r"\brgba?\s*\(")
 FONT_PX_RE = re.compile(r"font-size\s*:\s*\d+(?:\.\d+)?px", re.IGNORECASE)
@@ -78,9 +83,11 @@ def check_tokens(data: dict) -> None:
     for key, minimum in (("row.height", 18), ("button.height.toolbar", 24), ("button.height.dialog", 24)):
         if geometry[key] < minimum:
             fail("DENSITY", f"{key}={geometry[key]} below {minimum}px")
-    # 2026-12-07 转向 Fluent 现代风：圆角允许（4~12px），超过 12px 视为过度圆润。
-    if geometry["radius.md"] > 12:
-        fail("RADIUS", "radius.md > 12 is overly rounded for a desktop tool")
+    # 圆角上限随方案走：工业风 ≤4px（CANoe 直角基准），Fluent ≤12px。token meta 可覆盖。
+    constraints = data.get("meta", {}).get("audit_constraints", {})
+    radius_max = constraints.get("radius_md_max", 12)
+    if geometry["radius.md"] > radius_max:
+        fail("RADIUS", f"radius.md={geometry['radius.md']} exceeds {radius_max} for this style")
 
     for component in data.get("components", []):
         raw = " ".join(str(v) for v in component["props"].values())
@@ -103,9 +110,14 @@ def check_outputs(root: Path, theme: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
-    parser.add_argument("--tokens", type=Path, default=DEFAULT_TOKENS)
+    parser.add_argument("--style", choices=STYLES, default=DEFAULT_STYLE,
+                        help="which bundled style to audit against (default: fluent)")
+    parser.add_argument("--tokens", type=Path, default=None,
+                        help="override token file (wins over --style)")
     parser.add_argument("--theme", type=Path, default=Path("theme.qss"))
     args = parser.parse_args(argv)
+
+    args.tokens = args.tokens or style_tokens(args.style)
 
     root = args.root.resolve()
     data = json.loads(args.tokens.read_text(encoding="utf-8"))

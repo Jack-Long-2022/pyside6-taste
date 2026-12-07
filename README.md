@@ -91,14 +91,14 @@ skills/pyside6-taste/
     RULES.md                三条硬规则（区块可折叠 / 日志四按钮 / 状态红绿灰）
     TASTE.md                设计判断：触发/决定/理由/证据/代价
     DESIGN.md               控件规格、布局规则、看图清单、禁用清单
-    screenshots/            三张 CANoe 基准图（审美来源）
+    screenshots/            三张 CANoe 历史参考图（仅供溯源，现行基准为 Fluent）
   tokens/theme.json         唯一色值/字号/间距来源（50 token / 48 QSS 规则）
   scripts/
     render_qss.py           token → QSS
     audit.py                硬编码色值、对比度、行高、渐变越界检查
     qt_capture.py           离屏截图 + baseline 对比
   templates/ui/             Collapsible / LogPanel 组件模板，复制到目标工程
-  baselines/                已认可的基准截图
+  baselines/                已认可的 Fluent 基准截图（真实工程验收通过）
 ```
 
 ## 更新

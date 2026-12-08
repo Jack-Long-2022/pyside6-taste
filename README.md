@@ -10,7 +10,7 @@
 | 依赖 | 纯 PySide6，**零第三方依赖** | `pip install PySide6-Fluent-Widgets`（GPLv3） |
 | 生成 | `render_qss.py --style industrial` | `render_qss.py --style fluent` |
 
-**没装 Fluent 包时自动降级方案A**：技能会先探测 `import qfluentwidgets`，导入失败就按工业风做，并提示你装包后可切 Fluent。人工选择也一样：闸门 A 里直接说「用方案A」或「用方案B」。六条硬规则（区域折叠 / 日志操作 / 状态语义 / 屏幕适配 / 固定操作与局部滚动 / 任务空间分配）两套方案同等生效。
+**没装 Fluent 包时自动降级方案A**：技能会先探测 `import qfluentwidgets`，导入失败就按工业风做，并提示你装包后可切 Fluent。人工选择也一样：闸门 A 里直接说「用方案A」或「用方案B」。通用硬规则（区域折叠 / 日志操作 / 状态语义 / 屏幕适配 / 固定操作与局部滚动 / 任务空间分配 / 渐进披露 / 操作语义与目标确认）两套方案同等生效。
 
 ## 先搞清楚装什么
 
@@ -96,7 +96,7 @@ Copy-Item -Recurse "$env:TEMP\pyside6-taste\skills\pyside6-taste" $dst
 skills/pyside6-taste/
   SKILL.md                  入口：闸门 A 确认风格 → 生成 → 闸门 B 看图验收 → 回写
   references/
-    RULES.md                六条硬规则（折叠、日志、状态、屏幕、滚动、空间分配）
+    RULES.md                通用硬规则（折叠、日志、状态、屏幕、滚动、空间、渐进披露、操作语义）
     TASTE.md                设计判断：触发/决定/理由/证据/代价
     DESIGN.md               控件规格、布局规则、看图清单、禁用清单
     screenshots/            三张 CANoe 历史参考图（方案A 工业风基准来源）

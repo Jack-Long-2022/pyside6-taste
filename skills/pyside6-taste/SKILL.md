@@ -11,7 +11,7 @@ description: 当用户要生成、改造或评审 PySide6/Qt Widgets 桌面 GUI 
 
 ## 开始前必读
 
-0. `references/RULES.md` — 三条硬规则（区块可折叠 / 日志配四按钮 / 状态红绿灰），最高优先级，两套方案通用
+0. `references/RULES.md` — 六条硬规则（区域折叠 / 日志操作 / 状态语义 / 屏幕适配 / 固定操作与局部滚动 / 任务空间分配），最高优先级，两套方案通用
 1. `references/TASTE.md` — 设计决定及其理由（Trigger/Decision/Reason/Evidence/Trade-off）
 2. `references/DESIGN.md` — 组件规格、布局规则、禁用清单（按方案区分）
 3. `tokens/fluent.json` 或 `tokens/industrial.json` — 唯一色值/字号/间距来源（按选定方案）
@@ -19,6 +19,8 @@ description: 当用户要生成、改造或评审 PySide6/Qt Widgets 桌面 GUI 
 不要凭记忆做界面。每次都读这三个文件。
 
 ## 闸门 A：先锁方案和风格，再写代码
+
+仅更新规则或评审截图时，直接沿用已有方案开展工作，无需重新选择风格；不运行目标 GUI 就不能声称完成交互或屏幕适配验收。生成或改造 GUI 时执行以下步骤。
 
 **第一步：定方案。** 问用户二选一（一句话说清差别就行）：
 - 方案A 工业风：直角、密度优先、零第三方依赖，Windows 工程软件质感
@@ -60,6 +62,7 @@ uv run --with PySide6 python "<skill-dir>/scripts/qt_capture.py"
 - `qt_capture.py`：截图到 `scratch/.qt-screenshots/`。在业务脚本里调用 `capture_widget(window, "main", size=(1280, 800))` 抓主窗口，再用 `capture_states()` 抓关键状态。
   **Windows 坑**：不要用 `QT_QPA_PLATFORM=offscreen`，它缺中文字体，会把中文渲染成方框。用原生平台 + `Qt.WA_DontShowOnScreen`，既不弹窗又能正确渲染中文（已在 2026-12-07 实测确认）。
 - 然后**读截图**，逐条对照 `DESIGN.md` 第 5 节清单。有 baseline 时用 `compare_to_baseline()` 算变化像素比例。
+- 按 `DESIGN.md` 第 5a 节测试屏幕与缩放组合、滚动两端、区域折叠恢复、窗口缩放和运行状态；静态截图与 `audit.py` 不能替代交互验收。
 
 ## 纠正回写（这是「一次固化」的关键）
 

@@ -1,4 +1,4 @@
-"""可折叠区块：点标题收起/展开，展开的那块自动吃满剩余空间。"""
+"""可折叠区块：管理内容显隐，外层布局负责空间分配与状态持久化。"""
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QPushButton, QVBoxLayout, QWidget
 

@@ -53,6 +53,18 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 加载后它会：先让你确认一份简短风格 brief，确认了才写 UI 代码 → 从 token 生成 QSS → 跑审计 → 离屏截图逐项验收。**你每纠正一次，它就把那一条回写进规则文件，下次不用重讲**——这是这套东西的核心，别跳过回写。
 
+## 跨项目复用排版经验
+
+先按 [设计判断第 16 条](skills/pyside6-taste/references/TASTE.md#16-信息密集时靠对齐和留白建立秩序两套方案共用) 确定用户先看什么、接着看什么。配置页可以沿输入顺序排列字段，结果页可以让结论和支持它的证据相邻。根据内容选择布局，下面的示例展示其中一种数据阅读场景。
+
+## 运行浅色排版示例
+
+在仓库根目录运行 `python skills/pyside6-taste/scripts/layout_demo.py --style fluent`。使用原生控件时把 `fluent` 换成 `industrial`。加上 `--capture` 可将截图保存到 `scratch/.qt-screenshots/`。
+
+输入“出口”筛选测点，选中一行查看右侧统计和下方趋势。拖动分隔线或收起详情，观察表格如何利用空出的空间。
+
+接入自己的页面时，先按选定主题生成 QSS，再参考示例的 `configure_table` 和 `reading_item` 设置表头、行高和数值列。把筛选条放在表格上方，选择变化时用同一对象标识更新详情和趋势。按 `DESIGN.md` 第 5a 节检查实际数据和窗口缩放。
+
 ## Claude Code 安装
 
 macOS / Linux / WSL：
@@ -103,6 +115,7 @@ skills/pyside6-taste/
   tokens/fluent.json       方案B Fluent 现代风 token（默认；50 token / 48 QSS 规则）
   tokens/industrial.json   方案A 工业风 token（零依赖；48 QSS 规则）
   scripts/
+    layout_demo.py          浅色排版示例，支持筛选、选行、详情和趋势联动
     render_qss.py           token → QSS
     audit.py                硬编码色值、对比度、行高、渐变越界检查
     qt_capture.py           离屏截图 + baseline 对比

@@ -13,7 +13,7 @@ description: 当用户要生成、改造或评审 PySide6/Qt Widgets 桌面 GUI 
 
 0. `references/RULES.md` — 通用硬规则（布局与可达性 / 日志操作 / 渐进披露 / 状态可信 / 操作与目标确认 / 比较与证据检查 / 任务与编辑闭环 / 控件与输入契约），最高优先级，两套方案通用
 1. `references/TASTE.md` — 设计决定及其理由（Trigger/Decision/Reason/Evidence/Trade-off）
-2. `references/DESIGN.md` — 组件规格、布局规则、禁用清单（按方案区分）
+2. `references/DESIGN.md` — 组件规格、布局规则、禁用清单（按方案区分）。按 `TASTE.md` 第 16 条结合当前任务判断视觉主次、分组和字体层级。密集数据页面可运行 `scripts/layout_demo.py` 对照两套浅色主题。
 3. `tokens/fluent.json` 或 `tokens/industrial.json` — 唯一色值/字号/间距来源（按选定方案）
 
 不要凭记忆做界面。每次都读这三个文件。

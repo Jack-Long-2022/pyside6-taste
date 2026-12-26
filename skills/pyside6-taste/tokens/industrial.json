@@ -2,7 +2,7 @@
   "meta": {
     "name": "canoe-industrial",
     "style": "industrial",
-    "description": "方案A（工业风）：从 Vector CANoe 三张基准截图抽取的 Windows 工程软件视觉基准。纯 PySide6 原生控件 + QSS，零第三方依赖；目标机器没装 qfluentwidgets 时自动采用本方案。",
+    "description": "方案A（工程工业风）：视觉基准来自 Vector CANoe 三张基准截图，交互基准来自 CANoe 19 Dashboard 布局、窗口同步、数据流与分层过滤等实证调研（docs/gui-taste/canoe-ui-research.md）。纯 PySide6 原生控件 + QSS，零第三方依赖；目标机器没装 qfluentwidgets 时自动采用本方案。",
     "ui_library": {
       "package": "无（纯 PySide6）",
       "import": "无",
@@ -19,6 +19,8 @@
     ],
     "extracted_at": "2026-12-07",
     "confirmed_at": "2026-12-07",
+    "research_report": "docs/gui-taste/canoe-ui-research.md",
+    "research_updated_at": "2026-12-26",
     "confirmed_decisions": [
       "cards: white surface + 1px border + radius.sm (visually square); no grey rounded tiles",
       "terminal/log output: white surface + 1px border; never pure black",
@@ -47,10 +49,17 @@
     "accent.link": "#0000EE",
     "status.file": "#C00000",
     "status.success": "#2E7D32",
-    "status.warn": "#B45309",
+    "status.warn": "#B4430A",
     "status.danger": "#C00000",
     "accent.metric": "#1B5FA8",
-    "panel.header": "#E9F0F8"
+    "panel.header": "#E9F0F8",
+    "severity.info": "#1B5FA8",
+    "series.1": "#2563A6",
+    "series.2": "#8F5B00",
+    "series.3": "#5A6B1E",
+    "marker.bar": "#F3F7FC",
+    "statusbar.bg": "#EBF1F8",
+    "filter.active": "#E8F0FA"
   },
   "typography": {
     "family": "\"Segoe UI\", \"Microsoft YaHei UI\", sans-serif",
@@ -462,6 +471,136 @@
         "font-weight": "{typography.weight.bold}",
         "min-height": "{geometry.button.height.toolbar}px",
         "padding": "0 {space.md}px"
+      }
+    },
+    {
+      "selector": "QStatusBar",
+      "props": {
+        "background-color": "{color.statusbar.bg}",
+        "color": "{color.text.secondary}",
+        "border-top": "{geometry.border.width}px solid {color.border}",
+        "font-size": "{typography.size.sm}px"
+      }
+    },
+    {
+      "selector": "QFrame[role=\"window-title\"]",
+      "props": {
+        "background-color": "{color.panel.header}",
+        "color": "{color.text.primary}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "font-weight": "{typography.weight.bold}",
+        "min-height": "{geometry.button.height.toolbar}px",
+        "padding": "0 {space.sm}px"
+      }
+    },
+    {
+      "selector": "QToolButton[role=\"window-action\"]",
+      "props": {
+        "background-color": "transparent",
+        "color": "{color.text.secondary}",
+        "border": "{geometry.border.width}px solid transparent",
+        "border-radius": "{geometry.radius.none}px",
+        "min-width": "{geometry.button.height.toolbar}px",
+        "min-height": "{geometry.button.height.toolbar}px",
+        "padding": "{space.xs}px"
+      }
+    },
+    {
+      "selector": "QToolButton[role=\"window-action\"]:hover",
+      "props": {
+        "background-color": "{color.hover.bg}",
+        "border-color": "{color.border}"
+      }
+    },
+    {
+      "selector": "QPushButton[role=\"mode\"]",
+      "props": {
+        "background-color": "{color.panel.header}",
+        "color": "{color.text.primary}",
+        "border": "{geometry.border.width}px solid {color.border.strong}",
+        "border-radius": "{geometry.radius.none}px",
+        "font-weight": "{typography.weight.bold}",
+        "min-height": "{geometry.button.height.toolbar}px",
+        "padding": "0 {space.md}px"
+      }
+    },
+    {
+      "selector": "QPushButton[role=\"flow-switch\"]",
+      "props": {
+        "background-color": "{color.panel.bg}",
+        "color": "{color.text.secondary}",
+        "border": "{geometry.border.width}px solid {color.border.strong}",
+        "border-radius": "{geometry.radius.none}px",
+        "min-width": "{geometry.button.height.toolbar}px",
+        "min-height": "{geometry.button.height.toolbar}px",
+        "padding": "0 {space.xs}px"
+      }
+    },
+    {
+      "selector": "QPushButton[role=\"flow-switch\"]:checked",
+      "props": {
+        "background-color": "{color.accent.default}",
+        "color": "{color.surface}",
+        "border-color": "{color.accent.default}"
+      }
+    },
+    {
+      "selector": "QLineEdit[role=\"filter\"], QComboBox[role=\"filter\"]",
+      "props": {
+        "background-color": "{color.filter.active}",
+        "color": "{color.text.primary}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "border-left": "2px solid {color.accent.default}",
+        "border-radius": "{geometry.radius.none}px",
+        "min-height": "{geometry.input.height}px",
+        "padding": "0 {space.sm}px"
+      }
+    },
+    {
+      "selector": "QFrame[role=\"marker-bar\"]",
+      "props": {
+        "background-color": "{color.marker.bar}",
+        "border": "{geometry.border.width}px solid {color.border}",
+        "min-height": "{geometry.row.height}px"
+      }
+    },
+    {
+      "selector": "QFrame[role=\"empty-observation\"]",
+      "props": {
+        "background-color": "{color.surface}",
+        "color": "{color.text.secondary}",
+        "border": "{geometry.border.width}px dashed {color.border.strong}"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"warn\"]",
+      "props": {
+        "color": "{color.status.warn}",
+        "font-weight": "{typography.weight.bold}"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"info\"]",
+      "props": {
+        "color": "{color.severity.info}"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"series-1\"]",
+      "props": {
+        "color": "{color.series.1}"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"series-2\"]",
+      "props": {
+        "color": "{color.series.2}"
+      }
+    },
+    {
+      "selector": "QLabel[role=\"series-3\"]",
+      "props": {
+        "color": "{color.series.3}"
       }
     }
   ]

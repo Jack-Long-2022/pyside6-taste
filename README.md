@@ -6,7 +6,7 @@
 
 | | 方案A 工业风 | 方案B Fluent 现代风（默认） |
 |---|---|---|
-| 观感 | 白底直角卡片、密度优先，CANoe 式工程软件质感 | 圆角、图标、动效，现代桌面应用质感 |
+| 观感 | 白底直角卡片、密度优先，CANoe 式工程软件质感（模式显式、处理链可见、多视图同步、过滤分层） | 圆角、图标、动效，现代桌面应用质感 |
 | 依赖 | 纯 PySide6，**零第三方依赖** | `pip install PySide6-Fluent-Widgets`（GPLv3） |
 | 生成 | `render_qss.py --style industrial` | `render_qss.py --style fluent` |
 
@@ -52,6 +52,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 不用记命令。直接对 Codex 说「帮我做个 PySide6 的配置界面」「按我的 GUI 规则评审这个窗口」——描述匹配时技能会自动加载。想手动指定，输入 `$pyside6-taste`（Codex）或 `/pyside6-taste`（Claude Code）。
 
 加载后它会：先让你确认一份简短风格 brief，确认了才写 UI 代码 → 从 token 生成 QSS → 跑审计 → 离屏截图逐项验收。**你每纠正一次，它就把那一条回写进规则文件，下次不用重讲**——这是这套东西的核心，别跳过回写。
+
+## CANoe 品味调研与规则来源
+
+[CANoe UI 交互界面深度调研](docs/gui-taste/canoe-ui-research.md) 基于 Vector 官方产品资料、Quick Tips（CANoe 19 Dashboard 布局、窗口同步、早期过滤、Protocol Monitor）、Support KB 与社区反馈，逐项对照本工程并说明「已借鉴 / 缺口 / 不借鉴」。由此固化的通用硬规则见 `RULES.md` 第 14–20 条，方案A 的具体形态见 `TASTE.md` A5–A9、`DESIGN.md` 第 7 节与 `tokens/industrial.json`。
 
 ## 跨项目复用排版经验
 

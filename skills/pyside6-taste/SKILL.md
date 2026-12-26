@@ -1,19 +1,19 @@
 ---
 name: pyside6-taste
-description: 当用户要生成、改造或评审 PySide6/Qt Widgets 桌面 GUI 的界面样式时触发。双方案基准：方案B Fluent 现代风（默认，需 qfluentwidgets），方案A CANoe 工业风（零依赖，没装 Fluent 包时自动降级）。先确认风格 brief，再从 token 生成 QSS，离屏截图逐项验收，人工纠正回写规范。
+description: 当用户要生成、改造或评审 PySide6/Qt Widgets 桌面 GUI 的界面样式时触发。双方案基准：方案B Fluent 现代风（默认，需 qfluentwidgets），方案A CANoe 工程工业风（零依赖，没装 Fluent 包时自动降级）。先确认风格 brief，再从 token 生成 QSS，离屏截图逐项验收，人工纠正回写规范。
 ---
 
 # PySide6 Taste
 
 把审美变成可复用的工程约束。两套基准并存，用户选一个：
-- **方案A 工业风**（`tokens/industrial.json`）：纯 PySide6 原生控件 + QSS，零第三方依赖，基准来自 `references/screenshots/` 三张 CANoe 界面截图。
+- **方案A 工业风**（`tokens/industrial.json`）：纯 PySide6 原生控件 + QSS，零第三方依赖。视觉基准来自 `references/screenshots/` 三张 CANoe 界面截图，交互基准来自 CANoe 19 Dashboard 布局、窗口同步、数据流与分层过滤等实证调研（见 `docs/gui-taste/canoe-ui-research.md` 与 `DESIGN.md` 第 7 节）；核心是工程可验证性，不是单纯的灰白直角。
 - **方案B Fluent 现代风**（`tokens/fluent.json`，默认）：QFluentWidgets 控件 + token 语义色，需 `pip install PySide6-Fluent-Widgets`。
 
 ## 开始前必读
 
-0. `references/RULES.md` — 通用硬规则（布局与可达性 / 日志操作 / 渐进披露 / 状态可信 / 操作与目标确认 / 比较与证据检查 / 任务与编辑闭环 / 控件与输入契约），最高优先级，两套方案通用
-1. `references/TASTE.md` — 设计决定及其理由（Trigger/Decision/Reason/Evidence/Trade-off）
-2. `references/DESIGN.md` — 组件规格、布局规则、禁用清单（按方案区分）。按 `TASTE.md` 第 16 条结合当前任务判断视觉主次、分组和字体层级。密集数据页面可运行 `scripts/layout_demo.py` 对照两套浅色主题。
+0. `references/RULES.md` — 通用硬规则第 1–20 条（布局与可达性 / 日志操作 / 状态三态与分级 / 操作与目标确认 / 比较与证据检查 / 任务与编辑闭环 / 控件与输入契约 / 运行阶段与配置锁 / 处理链 / 多视图同步 / 分层过滤 / 全局显示契约 / 异常直达 / 窗口聚焦与布局预设），最高优先级，两套方案通用
+1. `references/TASTE.md` — 设计决定及其理由（Trigger/Decision/Reason/Evidence/Trade-off），含方案A 专属 A1–A9
+2. `references/DESIGN.md` — 组件规格、布局规则、禁用清单（按方案区分）；方案A 另按第 7 节落实 CANoe 式组件与交互规格。按 `TASTE.md` 第 16 条结合当前任务判断视觉主次、分组和字体层级。密集数据页面可运行 `scripts/layout_demo.py` 对照两套浅色主题。
 3. `tokens/fluent.json` 或 `tokens/industrial.json` — 唯一色值/字号/间距来源（按选定方案）
 
 不要凭记忆做界面。每次都读这三个文件。
@@ -30,7 +30,8 @@ description: 当用户要生成、改造或评审 PySide6/Qt Widgets 桌面 GUI 
 
 **第二步：输出一份简短的风格 brief** 给用户确认：
 - 用哪一层级结构（Ribbon / 左树 + 主表 / 对话框；Fluent 方案是 Pivot 顶部导航）
-- 用哪些语义标记（primary / file / secondary / divider）
+- 用哪些语义标记（primary / file / secondary / divider；方案A 另可用 warn / info / series-* / mode / flow-switch / filter / marker-bar）
+- 若界面涉及运行阶段、处理链或多视图观察，按 `RULES.md` 第 14–20 条说明哪些契约生效（模式与配置锁、通断链路、同步参考点、分层过滤、全局显示契约、异常直达、临时聚焦与布局预设）；选方案A 时再按 `DESIGN.md` 第 7 节落实具体控件与手势
 - 明确说明将禁用清单里的哪些项
 
 **用户确认前不许写 UI 代码。** 确认后把方案选择和 brief 记入项目 `docs/gui-taste/state.md`，中断后续跑从这里恢复。若该文件的「风格 brief」已存在且标为已确认，直接复用，不再重复询问。
@@ -54,7 +55,8 @@ description: 当用户要生成、改造或评审 PySide6/Qt Widgets 桌面 GUI 
 按顺序跑，不过就改，最多 3 轮；3 轮仍不过就停下来报告，不要硬交付。
 
 ```bash
-python "<skill-dir>/scripts/audit.py" --style <方案A 用 industrial / 方案B 用 fluent> --root .
+python "<skill-dir>/scripts/render_qss.py" --style <industrial / fluent> --out theme.qss
+python "<skill-dir>/scripts/audit.py" --style <方案A 用 industrial / 方案B 用 fluent> --root . --theme theme.qss
 uv run --with PySide6 python "<skill-dir>/scripts/qt_capture.py"
 ```
 
